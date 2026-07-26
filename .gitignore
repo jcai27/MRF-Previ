@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/data/*.db
+backend/.env
+node_modules/
+frontend/dist/
+.DS_Store
+*.json.gz
+*.log
+*.tsbuildinfo
