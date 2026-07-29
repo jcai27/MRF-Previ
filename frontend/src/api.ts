@@ -28,10 +28,39 @@ export interface MetaResponse {
   rate_tiers: string[];
 }
 
-export interface QueryResponse extends RatesResponse {
+export interface AggregateResult {
+  group: string | number | null;
+  value: number | null;
+  count: number;
+}
+
+export interface RowsQueryResponse extends RatesResponse {
+  type: "rows";
   filters_used: Record<string, unknown>;
   summary: string;
 }
+
+export interface AggregateQueryResponse {
+  type: "aggregate";
+  filters_used: Record<string, unknown>;
+  summary: string;
+  metric: string;
+  group_by: string | null;
+  results: AggregateResult[];
+  supporting_rows: RateRow[];
+}
+
+export interface SqlQueryResponse {
+  type: "sql";
+  sql: string;
+  filters_used: Record<string, unknown>;
+  summary: string;
+  columns: string[];
+  rows: Record<string, unknown>[];
+  total_returned: number;
+}
+
+export type QueryResponse = RowsQueryResponse | AggregateQueryResponse | SqlQueryResponse;
 
 export interface RatesFilters {
   billing_code?: string;
